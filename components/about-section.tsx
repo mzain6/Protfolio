@@ -9,7 +9,7 @@ const aboutItems = [
     number: "01",
     title: "Computer Science",
     tag: "EDUCATION",
-    text: "Final-semester BS Computer Science student at University of Central Punjab, Lahore, specializing in AI/ML systems."
+    text: "Recently graduated in BS Computer Science from UCP (University of Central Punjab), Lahore, specializing in AI/ML systems."
   },
   {
     icon: BriefcaseBusiness,

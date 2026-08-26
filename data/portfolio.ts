@@ -3,8 +3,6 @@ import {
   BrainCircuit,
   Code2,
   Cpu,
-  Database,
-  GitBranch,
   Globe2,
   Layers3,
   Network,
@@ -14,17 +12,19 @@ import {
   Terminal,
   Wrench,
   GraduationCap,
-  Award
+  Award,
+  GitBranch
 } from "lucide-react";
 
 export const contactInfo = {
   name: "Muhammad Zain Farrukh",
-  title: "AI & Machine Learning Engineer",
+  title: "Artificial Intelligence & Machine Learning Engineer",
   email: "mz2456654@gmail.com",
   phone: "+92 321-8832033",
   location: "Lahore, Pakistan",
   github: "mzain6",
-  linkedin: "mzain6"
+  linkedin: "mzain6",
+  website: "mzain-protfolio.vercel.app"
 };
 
 export const socialLinks = [
@@ -48,37 +48,97 @@ export const skillGroups = [
   {
     title: "AI / ML",
     icon: BrainCircuit,
-    skills: ["YOLOv5/v8", "Computer Vision", "OpenCV", "Scikit-learn", "PyTorch", "SVM", "Random Forest", "LSTM", "Transformers", "NLP", "TF-IDF", "Diffusion Models"]
+    skills: [
+      "YOLOv5/v8",
+      "Computer Vision",
+      "OpenCV",
+      "Scikit-learn",
+      "PyTorch",
+      "SVM",
+      "Random Forest",
+      "LSTM",
+      "Transformers",
+      "NLP",
+      "TF-IDF",
+      "Diffusion Models"
+    ]
   },
   {
     title: "Data & ML Ops",
     icon: Cpu,
-    skills: ["Pandas", "NumPy", "Matplotlib", "Feature Engineering", "Data Preprocessing", "Model Evaluation", "Hyperparameter Tuning", "CUDA"]
+    skills: [
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Feature Engineering",
+      "Data Preprocessing",
+      "Model Evaluation",
+      "Hyperparameter Tuning",
+      "CUDA"
+    ]
   },
   {
     title: "Backend",
     icon: Server,
-    skills: ["FastAPI", "Django REST Framework", "Flask", "REST API Design", "PostgreSQL", "MySQL", "Firebase"]
+    skills: [
+      "FastAPI",
+      "Django REST Framework",
+      "Flask",
+      "REST API Design",
+      "PostgreSQL",
+      "MySQL",
+      "Firebase"
+    ]
   },
   {
     title: "Automation & LLMs",
     icon: Bot,
-    skills: ["n8n", "Open-source GPT Models", "LLM Integration", "Webhooks", "JSON Pipelines", "Android Accessibility Service", "ADB"]
+    skills: [
+      "n8n",
+      "Open-source LLMs",
+      "LLM Integration",
+      "Webhooks",
+      "JSON Pipelines",
+      "RAG",
+      "Android Accessibility Service",
+      "ADB"
+    ]
   },
   {
     title: "Cloud & Tools",
     icon: Terminal,
-    skills: ["AWS (Cloud Foundations)", "Git", "Docker (basic)", "VS Code", "UML"]
+    skills: [
+      "AWS (Cloud Foundations)",
+      "Git",
+      "Docker",
+      "VS Code",
+      "UML"
+    ]
   },
   {
     title: "Languages",
     icon: Code2,
-    skills: ["Python", "C++", "Dart", "Java", "C", "TypeScript", "JavaScript"]
+    skills: [
+      "Python",
+      "C++",
+      "Dart",
+      "Java",
+      "C",
+      "TypeScript",
+      "JavaScript"
+    ]
   },
   {
     title: "Frontend / Mobile",
     icon: Globe2,
-    skills: ["React.js", "Next.js", "HTML", "CSS", "Flutter"]
+    skills: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "HTML",
+      "CSS",
+      "Flutter"
+    ]
   }
 ];
 
@@ -86,7 +146,7 @@ export const projects = [
   {
     title: "Crypto Sentry",
     description:
-      "Full-stack crypto monitoring platform supporting email/password and Google OAuth, live CoinGecko ingestion, watchlist management, flash-movement alerts, and custom dashboarding.",
+      "Built a full-stack crypto monitoring platform with Next.js, PostgreSQL, Prisma ORM, and Auth.js supporting email/password and Google OAuth with JWT sessions and Resend-powered forgot-password flows. Implemented live CoinGecko ingestion (30-second intervals), watchlist management, flash-movement alert evaluation, and per-user configurable threshold settings persisted in PostgreSQL. Developed a dark terminal-style dashboard with real-time portfolio overview, sentry analytics, system alerts panel, and guided tutorial; deployed to Vercel with Docker Compose support.",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Auth.js", "CoinGecko API", "Framer Motion", "Resend"],
     codeHref: "https://github.com/mzain6/Crypto-Sentry",
     liveHref: "https://crypto-sentry-mikz.vercel.app",
@@ -95,8 +155,8 @@ export const projects = [
   {
     title: "Spotify Automation Bot",
     description:
-      "End-to-end Android automation system controlling multiple Android devices from a React dashboard with real-time WebSocket command dispatch and independent per-device result tracking.",
-    tech: ["FastAPI", "WebSocket", "SQLite", "React", "ADB", "Java", "Android Accessibility"],
+      "Built an end-to-end Spotify automation system controlling multiple Android devices from a React dashboard with real-time WebSocket command dispatch and independent per-device result tracking. Developed an Android APK using Java Accessibility Service for UI-tree-based Spotify automation with persistent device identity binding, host normalisation, and ADB transport management. Engineered a FastAPI backend with SQLite persistence, per-device command routing, auto-APK relaunch, and JWT-protected dashboard authentication.",
+    tech: ["Python", "FastAPI", "WebSocket", "SQLite", "Java", "Android Accessibility Service", "React", "ADB"],
     codeHref: "https://github.com/mzain6/Spotify-Automation",
     liveHref: "#",
     icon: Smartphone
@@ -104,8 +164,8 @@ export const projects = [
   {
     title: "Multi-Stream PPE Detection",
     description:
-      "Production computer vision system processing 50 concurrent RTSP streams at 40 FPS on GPU infrastructure for active construction sites in KSA and Bahrain.",
-    tech: ["YOLOv8", "YOLOv5", "OpenCV", "RTSP", "Python", "GPU Inference"],
+      "Engineered a production-grade PPE detection system using YOLOv8, handling 50 concurrent RTSP streams at 40 FPS on GPU infrastructure – deployed at active construction sites in Dammam, KSA and Bahrain. Trained custom YOLOv5/YOLOv8 models on annotated safety datasets using transfer learning; benchmarked variants for speed-accuracy trade-offs and optimised GPU inference for real-time multi-stream processing.",
+    tech: ["YOLOv8", "YOLOv5", "OpenCV", "RTSP", "Python", "GPU Inference", "PyTorch"],
     codeHref: "https://github.com/mzain6/PPE-Detection",
     liveHref: "#",
     icon: Cpu
@@ -113,7 +173,7 @@ export const projects = [
   {
     title: "Upwork Job Monitor Bot",
     description:
-      "Asynchronous Python Discord bot monitoring Upwork's internal GraphQL API for real-time job discovery, bypassing Cloudflare anti-bot protections with curl_cffi and SeleniumBase.",
+      "Developed an asynchronous Python Discord bot monitoring Upwork's internal GraphQL API for keyword-specific jobs in real time, bypassing Cloudflare anti-bot protections with curl_cffi and SeleniumBase. Engineered a non-blocking asyncio architecture with automated zero-downtime session token refreshes. Implemented an SQLite database for 100% duplicate-free tracking; routed formatted job alerts into dedicated Discord channels via threaded embeds.",
     tech: ["Python", "asyncio", "curl_cffi", "SeleniumBase", "SQLite", "Discord API"],
     codeHref: "https://github.com/mzain6/Discord-Bot",
     liveHref: "#",
@@ -122,47 +182,47 @@ export const projects = [
   {
     title: "HillSafe AI",
     description:
-      "Collaborative landslide and disaster prediction and management platform with a Flutter mobile frontend, Django REST Framework backend, and real-time geospatial hazard alerts.",
-    tech: ["Flutter", "Django", "Firebase", "PostgreSQL", "Machine Learning", "REST APIs"],
+      "Led the AI/ML component of a collaborative final year project; designed and trained ML models for environmental hazard prediction (landslides, floods) using historical weather and terrain datasets. Built and integrated a Django REST Framework backend managing alerts, regions, risk predictions, and real-time sensor/weather API ingestion. Collaborated on a Flutter mobile app with interactive geospatial risk maps (flutter_map) and Firebase push notification alerts for emergency warnings.",
+    tech: ["Django", "Python", "Flutter", "Firebase", "PostgreSQL", "Machine Learning", "REST APIs"],
     codeHref: "https://github.com/syedhasht/HillSafe-Ai",
     liveHref: "#",
     icon: Layers3
   },
   {
-    title: "Tutor LLM RAG Application",
-    description:
-      "RAG-based tutoring assistant enabling syllabus upload and contextual Q&A using Ollama (Llama 3.2), local embeddings, and ChromaDB vector search.",
-    tech: ["ChromaDB", "Ollama", "FastAPI", "React", "Vite", "LLM", "RAG"],
-    codeHref: "https://github.com/mzain6/Tutor-LLM",
-    liveHref: "#",
-    icon: BrainCircuit
-  },
-  {
-    title: "n8n Workflow Automation",
-    description:
-      "AI-powered automation pipelines for lead capture, appointment scheduling, CRM updates, and customer support using n8n node systems.",
-    tech: ["n8n", "Webhooks", "JSON", "REST APIs"],
-    codeHref: "#",
-    liveHref: "#",
-    icon: Bot
-  },
-  {
     title: "Diabetes Prediction System",
     description:
-      "Machine learning classification model built on SVM achieving 80% accuracy for early diabetes risk prediction using clinical features.",
+      "Built an SVM-based classifier achieving 80% accuracy for early diabetes detection from medical indicators. Applied data cleaning, normalisation, feature scaling, and hyperparameter tuning; evaluated with precision, recall, and confusion matrix analysis.",
     tech: ["Python", "Scikit-learn", "Pandas", "NumPy", "SVM"],
     codeHref: "https://github.com/mzain6/sugar-sense-react",
     liveHref: "#",
     icon: Wrench
   },
   {
-    title: "Fake News Detection",
+    title: "Fake News Detection System",
     description:
-      "NLP text classification model designed for identifying potentially misleading news content utilizing TF-IDF vectorisation and supervised classifiers.",
-    tech: ["NLP", "Python", "Scikit-learn", "TF-IDF", "Random Forest"],
+      "Designed an NLP pipeline using TF-IDF vectorisation and trained Logistic Regression and Random Forest classifiers for fake news classification. Applied text preprocessing (tokenisation, stop-word removal, stemming) within a modular pipeline.",
+    tech: ["Python", "Scikit-learn", "NLP", "TF-IDF", "Random Forest"],
     codeHref: "https://github.com/mzain6/Fake-News-detection-using-NLP",
     liveHref: "#",
     icon: GitBranch
+  },
+  {
+    title: "Tutor LLM · RAG Application",
+    description:
+      "Built a full-stack RAG application enabling students to upload a course syllabus (PDF/TXT) and ask contextual questions grounded in the document. Integrated Ollama (llama3.2) as a local LLM with nomic-embed-text embeddings and ChromaDB for vector storage. Developed a FastAPI backend and React/Vite frontend for a seamless end-to-end experience.",
+    tech: ["Python", "FastAPI", "React", "Vite", "Ollama", "ChromaDB", "LLM", "RAG"],
+    codeHref: "https://github.com/mzain6/Tutor-LLM",
+    liveHref: "#",
+    icon: BrainCircuit
+  },
+  {
+    title: "n8n Business Workflow Automation",
+    description:
+      "Developed AI-powered automation pipelines for lead capture, appointment scheduling, CRM updates, and customer support, significantly reducing manual workload. Integrated chatbots with business tools via n8n nodes, webhooks, and email triggers for end-to-end automation.",
+    tech: ["n8n", "Webhooks", "JSON", "REST APIs"],
+    codeHref: "#",
+    liveHref: "#",
+    icon: Bot
   }
 ];
 
@@ -174,18 +234,18 @@ export const experience = [
     location: "Lahore, Pakistan",
     bullets: [
       "Developed an asynchronous Python Discord bot monitoring Upwork's internal GraphQL API for keyword-specific jobs in real time, using asyncio, curl_cffi, and SeleniumBase to bypass Cloudflare anti-bot protections.",
-      "Built Crypto Sentry, a full-stack cryptocurrency monitoring platform (Next.js, PostgreSQL, Prisma, Auth.js) with live CoinGecko ingestion, watchlist management, flash-movement alerts, and dark terminal-style dashboard.",
-      "Developed Spotify Automation Bot - end-to-end Android automation via Java Accessibility Service, FastAPI WebSocket backend, and React dashboard for remote multi-device Spotify control.",
+      "Built Crypto Sentry, a full-stack cryptocurrency monitoring platform (Next.js, PostgreSQL, Prisma, Auth.js) with live CoinGecko ingestion, watchlist management, flash-movement alerts, and a dark terminal-style dashboard.",
+      "Developed Spotify Automation Bot – end-to-end Android automation via Java Accessibility Service, FastAPI WebSocket backend, and React dashboard for remote multi-device Spotify control.",
       "Implemented SQLite-based persistence and dynamically routed formatted job alerts to dedicated Discord channels."
     ]
   },
   {
-    role: "AI/ML Engineer (Freelance)",
+    role: "AI/ML Engineer – Freelance",
     company: "PPE Detection System",
-    duration: "2026",
-    location: "Remote",
+    duration: "Jan 2026 - Mar 2026",
+    location: "Remote | github.com/mzain6/PPE-Detection",
     bullets: [
-      "Engineered a production-grade PPE detection system using YOLOv8, handling 50 concurrent RTSP streams at 40 FPS on GPU infrastructure - deployed at active construction sites in Dammam (KSA) and Bahrain.",
+      "Engineered a production-grade PPE detection system using YOLOv8, handling 50 concurrent RTSP streams at 40 FPS on GPU infrastructure – deployed at active construction sites in Dammam, KSA and Bahrain.",
       "Trained custom YOLOv5/YOLOv8 models on annotated safety datasets using transfer learning; benchmarked variants for speed-accuracy trade-offs and optimised GPU inference for real-time multi-stream processing."
     ]
   },
@@ -197,7 +257,7 @@ export const experience = [
     bullets: [
       "Built reusable UI component libraries in React.js (ES6+) integrated with REST APIs, reducing frontend development time.",
       "Optimised component lifecycle and state management, improving rendering performance and reducing UI latency.",
-      "Participated in full agile sprint cycles - planning, development, code review, and deployment - using Git."
+      "Participated in full agile sprint cycles – planning, development, code review, and deployment – using Git."
     ]
   }
 ];
@@ -206,8 +266,8 @@ export const education = [
   {
     degree: "Bachelor of Science in Computer Science",
     institution: "University of Central Punjab",
-    location: "Lahore, Pakistan",
-    duration: "Oct 2022 - Present (Final Semester)"
+    location: "Lahore, Pakistan | Completed Degree",
+    duration: "Oct 2022 - Jul 2026"
   }
 ];
 
@@ -219,7 +279,7 @@ export const certifications = [
     icon: Award
   },
   {
-    title: "AWS Academy Graduate - Cloud Foundations",
+    title: "AWS Academy Graduate – Cloud Foundations",
     issuer: "Amazon Web Services",
     link: "https://credly.com/badges/c2a82fbc-dc6e-4bad-a1e5-9407db9c3f65/public_url",
     icon: GraduationCap
