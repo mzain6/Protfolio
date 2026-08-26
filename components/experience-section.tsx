@@ -1,67 +1,84 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { Calendar, MapPin } from "lucide-react";
 import { experience } from "@/data/portfolio";
-import { AnimatedSection } from "./animated-section";
-import { SectionHeading } from "./section-heading";
 
 export function ExperienceSection() {
   return (
-    <AnimatedSection id="experience">
-      <SectionHeading
-        eyebrow="Experience"
-        title="Professional History."
-        description="Fulfilling systems automation, ML optimization, and full-stack software development roles."
-      />
-      
-      <div className="mx-auto max-w-4xl relative pl-6 sm:pl-8 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-800 light:before:bg-slate-200">
-        {experience.map((item) => (
-          <div key={item.role} className="relative mb-12 last:mb-0 pl-6 sm:pl-8 group">
-            
-            {/* Timeline Circle */}
-            <span className="absolute -left-[14px] top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-slate-950 border border-slate-800 group-hover:border-brand-primary transition-colors duration-300 light:bg-slate-100 light:border-slate-300">
-              <span className="h-2 w-2 rounded-full bg-slate-700 group-hover:bg-brand-primary transition-colors duration-300 light:bg-slate-400" />
-            </span>
+    <section id="experience" className="relative scroll-mt-20 px-6 py-28 sm:px-8 lg:px-12 bg-[#f4f7fc]">
+      <div className="mx-auto max-w-7xl">
 
-            {/* Experience Card */}
-            <div className="rounded-2xl border border-slate-200/5 bg-slate-900/40 p-6 sm:p-8 shadow-card hover:border-brand-primary/30 transition-all duration-300 dark:bg-slate-900/35 light:border-slate-200 light:bg-white/70">
-              
-              {/* Header Details */}
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div>
-                  <h3 className="font-sans text-base font-bold tracking-tight text-brand-primary">
-                    {item.role}
-                  </h3>
-                  
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 font-sans text-xs text-slate-400 light:text-slate-500">
-                    <span className="font-semibold text-white light:text-slate-800">
-                      {item.company}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-brand-secondary" />
-                      <span>{item.location}</span>
-                    </span>
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-16 text-center"
+        >
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#4f6cf7] bg-[#4f6cf7]/10 px-4 py-1.5 rounded-full inline-block mb-3">
+            Experience
+          </span>
+          <h2 className="font-display text-4xl sm:text-5xl font-black text-slate-900 tracking-tight mb-4">
+            Professional <span className="text-[#4f6cf7]">History.</span>
+          </h2>
+          <p className="text-base sm:text-lg max-w-2xl mx-auto text-slate-600">
+            Systems automation, ML optimization, and full-stack software development roles.
+          </p>
+        </motion.div>
+
+        <div className="max-w-4xl mx-auto">
+          <div className="relative border-l-2 border-slate-200 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
+            {experience.map((item, idx) => (
+              <motion.div
+                key={item.role}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="relative"
+              >
+                {/* Timeline Dot */}
+                <div className="absolute -left-[33px] sm:-left-[49px] top-6 w-5 h-5 rounded-full bg-white border-4 border-[#4f6cf7] shadow-md" />
+
+                {/* Card */}
+                <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-100">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                    <div>
+                      <h3 className="font-display text-2xl font-black text-slate-900 mb-1">
+                        {item.role}
+                      </h3>
+                      <div className="flex items-center gap-3">
+                        <span className="font-bold text-sm text-[#4f6cf7]">{item.company}</span>
+                        <div className="flex items-center gap-1 text-slate-400 text-xs">
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>{item.location}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 bg-[#f4f7fc] text-slate-700 font-bold text-xs self-start sm:self-auto border border-slate-200">
+                      <Calendar className="w-3.5 h-3.5 text-[#4f6cf7]" />
+                      <span>{item.duration}</span>
+                    </div>
                   </div>
-                </div>
-                
-                {/* Period Badge */}
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-950 px-3.5 py-1 font-sans text-xs font-semibold text-slate-400 light:border-slate-200 light:bg-slate-50 light:text-slate-500">
-                  <Calendar className="h-3.5 w-3.5" />
-                  <span>{item.duration}</span>
-                </div>
-              </div>
 
-              {/* Bullets */}
-              <ul className="mt-6 space-y-3 font-sans text-sm text-slate-400 light:text-slate-600">
-                {item.bullets.map((bullet, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-primary mt-2 flex-shrink-0" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  <ul className="space-y-3">
+                    {item.bullets.map((bullet, bi) => (
+                      <li key={bi} className="flex items-start gap-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#4f6cf7] mt-2.5 flex-shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            ))}
           </div>
-        ))}
+        </div>
+
       </div>
-    </AnimatedSection>
+    </section>
   );
 }

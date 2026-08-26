@@ -1,59 +1,99 @@
+"use client";
+
 import { BriefcaseBusiness, GraduationCap, MapPin, Sparkles } from "lucide-react";
-import { AnimatedSection } from "./animated-section";
-import { SectionHeading } from "./section-heading";
+import { motion } from "framer-motion";
 
 const aboutItems = [
   {
     icon: GraduationCap,
+    number: "01",
     title: "Computer Science",
+    tag: "EDUCATION",
     text: "Final-semester BS Computer Science student at University of Central Punjab, Lahore, specializing in AI/ML systems."
   },
   {
     icon: BriefcaseBusiness,
+    number: "02",
     title: "Bitbash Internship",
+    tag: "INTERNSHIP",
     text: "Completed an Automation Engineering internship at Bitbash, where I developed advanced scraping loops, robust search RAG pipelines, and full-stack monitoring systems."
   },
   {
     icon: Sparkles,
+    number: "03",
     title: "Professional Experience",
+    tag: "EXPERIENCE",
     text: "~1 year of professional AI/ML engineering experience across computer vision, automated session tools, and backend orchestration."
   },
   {
     icon: MapPin,
+    number: "04",
     title: "Freelance & Location",
+    tag: "FREELANCE",
     text: "Active freelancer offering AI/ML modeling and Python backend services. Based in Lahore, Pakistan."
   }
 ];
 
 export function AboutSection() {
   return (
-    <AnimatedSection id="about" className="relative">
-      <SectionHeading
-        eyebrow="About"
-        title="Engineering Intelligent System Solutions."
-        description="Fusing model architectures with functional microservices, automated scraping loops, and responsive frontend dashboards."
-      />
-      
-      <div className="grid gap-6 md:grid-cols-2">
-        {aboutItems.map((item) => (
-          <div 
-            key={item.title} 
-            className="rounded-2xl border border-slate-200/5 bg-slate-900/40 p-8 shadow-card hover:border-brand-primary/30 hover:shadow-brand-glow/5 transition-all duration-300 dark:bg-slate-900/35 light:border-slate-200 light:bg-white/70 hover:-translate-y-1"
-          >
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary light:bg-brand-primary/10">
-              <item.icon className="h-5 w-5" />
-            </div>
-            
-            <h3 className="mt-5 font-sans text-lg font-bold tracking-tight text-white light:text-slate-900">
-              {item.title}
-            </h3>
-            
-            <p className="mt-3 font-sans text-sm leading-6 text-slate-400 light:text-slate-600">
-              {item.text}
-            </p>
-          </div>
-        ))}
+    <section id="about" className="relative scroll-mt-20 px-6 py-28 sm:px-8 lg:px-12 bg-[#f4f7fc]">
+      <div className="mx-auto max-w-7xl">
+
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-16 text-center"
+        >
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#4f6cf7] bg-[#4f6cf7]/10 px-4 py-1.5 rounded-full inline-block mb-3">
+            About Me
+          </span>
+          <h2 className="font-display text-4xl sm:text-5xl font-black text-slate-900 tracking-tight mb-4">
+            Engineering Intelligent <span className="text-[#4f6cf7]">System Solutions.</span>
+          </h2>
+          <p className="text-base sm:text-lg max-w-2xl mx-auto text-slate-600">
+            Fusing model architectures with functional microservices, automated scraping loops, and responsive frontend dashboards.
+          </p>
+        </motion.div>
+
+        {/* Cards Grid */}
+        <div className="grid gap-8 md:grid-cols-2">
+          {aboutItems.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              className="bg-white rounded-3xl p-8 sm:p-10 shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100 flex items-start gap-6 group hover:-translate-y-1"
+            >
+              {/* Icon */}
+              <div className="w-14 h-14 rounded-2xl bg-[#4f6cf7]/10 text-[#4f6cf7] flex items-center justify-center flex-shrink-0 group-hover:bg-[#4f6cf7] group-hover:text-white transition-colors duration-300">
+                <item.icon className="w-7 h-7" />
+              </div>
+
+              {/* Text */}
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-xs font-bold text-[#4f6cf7] uppercase tracking-wider">
+                    {item.tag}
+                  </span>
+                  <span className="text-xs text-slate-400 font-bold">/{item.number}</span>
+                </div>
+                <h3 className="font-display text-xl font-black text-slate-900 mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                  {item.text}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
       </div>
-    </AnimatedSection>
+    </section>
   );
 }

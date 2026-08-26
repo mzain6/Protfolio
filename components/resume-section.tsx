@@ -1,66 +1,100 @@
-import { Download, Eye } from "lucide-react";
-import { AnimatedSection } from "./animated-section";
-import { SectionHeading } from "./section-heading";
+"use client";
+
+import { motion } from "framer-motion";
+import { Download, Eye, FileText } from "lucide-react";
 
 export function ResumeSection() {
   return (
-    <AnimatedSection id="resume">
-      <SectionHeading
-        eyebrow="Resume"
-        title="Curriculum Vitae."
-        description="View or download the direct PDF compilation detailing experience, certifications, and project builds."
-      />
-      
-      <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[0.9fr_1.1fr] items-center">
-        
-        {/* Left Side: Details and Actions */}
-        <div className="rounded-2xl border border-slate-200/5 bg-slate-900/40 p-8 shadow-card hover:border-brand-primary/30 transition-all duration-300 dark:bg-slate-900/35 light:border-slate-200 light:bg-white/70">
-          <h3 className="font-sans text-xl font-bold tracking-tight text-white light:text-slate-900">
-            Muhammad Zain Farrukh
-          </h3>
-          
-          <p className="mt-4 font-sans text-sm leading-6 text-slate-400 light:text-slate-600">
-            AI/ML Engineer & Full-Stack Developer specialized in YOLOv8 multi-stream computer vision scaling, automated scraper networks, RAG search pipelines, and backend microservices.
+    <section id="resume" className="relative scroll-mt-20 px-6 py-28 sm:px-8 lg:px-12 bg-white">
+      <div className="mx-auto max-w-7xl">
+
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-16 text-center"
+        >
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#4f6cf7] bg-[#4f6cf7]/10 px-4 py-1.5 rounded-full inline-block mb-3">
+            Curriculum Vitae
+          </span>
+          <h2 className="font-display text-4xl sm:text-5xl font-black text-slate-900 tracking-tight mb-4">
+            Direct Resume <span className="text-[#4f6cf7]">Download.</span>
+          </h2>
+          <p className="text-base sm:text-lg max-w-2xl mx-auto text-slate-600">
+            View or download the verified PDF resume detailing technical background, certifications, and project builds.
           </p>
+        </motion.div>
 
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a
-              href="/resume.pdf"
-              download
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 py-3 font-sans text-sm font-bold text-slate-950 shadow-lg shadow-brand-primary/25 hover:bg-brand-primary/90 transition-colors duration-200"
-            >
-              <Download className="h-4 w-4" />
-              <span>Download CV</span>
-            </a>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-5xl mx-auto items-center">
 
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/40 px-5 py-3 font-sans text-sm font-bold text-slate-200 hover:border-slate-500 hover:text-white transition-colors duration-200 light:border-slate-300 light:bg-slate-50 light:text-slate-750 light:hover:border-slate-400 light:hover:text-slate-900"
-            >
-              <Eye className="h-4 w-4 text-brand-secondary" />
-              <span>Preview PDF</span>
-            </a>
+          {/* Left Info */}
+          <div className="lg:col-span-5 bg-[#f4f7fc] rounded-3xl p-8 sm:p-10 border border-slate-100 shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-[#4f6cf7] text-white flex items-center justify-center mb-6 shadow-md">
+              <FileText className="w-7 h-7" />
+            </div>
+
+            <h3 className="font-display text-2xl font-black text-slate-900 mb-1">
+              Muhammad Zain Farrukh
+            </h3>
+            <div className="text-xs font-bold text-[#4f6cf7] uppercase tracking-wider mb-5">
+              AI/ML &amp; Systems Automation Engineer
+            </div>
+
+            <p className="text-slate-600 text-sm leading-relaxed mb-8">
+              AI/ML Engineer &amp; Full-Stack Developer specialized in YOLOv8 multi-stream computer
+              vision scaling, automated scraper networks, RAG search pipelines, and backend microservices.
+            </p>
+
+            <div className="flex flex-col gap-3">
+              <a
+                href="/resume.pdf"
+                download
+                className="flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-bold text-sm text-white transition-all duration-200 hover:scale-105 shadow-lg"
+                style={{
+                  background: "#ff4d30",
+                  boxShadow: "0 8px 25px rgba(255, 77, 48, 0.35)"
+                }}
+              >
+                <Download className="w-4 h-4" />
+                Download CV (PDF)
+              </a>
+
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-bold text-sm text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-all duration-200"
+              >
+                <Eye className="w-4 h-4 text-[#4f6cf7]" />
+                Preview in Tab
+              </a>
+            </div>
           </div>
+
+          {/* Right Preview */}
+          <div className="lg:col-span-7 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
+            <div className="h-10 bg-slate-100 px-4 flex items-center justify-between border-b border-slate-200">
+              <div className="flex gap-1.5">
+                <span className="w-3 h-3 rounded-full bg-red-400" />
+                <span className="w-3 h-3 rounded-full bg-amber-400" />
+                <span className="w-3 h-3 rounded-full bg-emerald-400" />
+              </div>
+              <span className="text-xs font-bold text-slate-500">CV_Zain_Farrukh.pdf</span>
+              <div className="w-12" />
+            </div>
+            <iframe
+              title="Resume preview"
+              src="/resume.pdf"
+              className="w-full bg-white"
+              style={{ height: "460px", border: "none" }}
+            />
+          </div>
+
         </div>
 
-        {/* Right Side: PDF Preview */}
-        <div className="rounded-2xl border border-slate-200/5 bg-slate-900/40 overflow-hidden shadow-card dark:border-slate-800/50 light:border-slate-200 light:bg-white">
-          <div className="h-8 bg-slate-950 border-b border-slate-800/5 px-4 flex items-center justify-between font-sans text-xs text-slate-400 select-none light:bg-slate-100 light:border-slate-200 light:text-slate-600">
-            <span className="flex items-center gap-1.5 font-semibold">
-              <span className="h-2 w-2 rounded-full bg-brand-primary" />
-              <span>CV_Zain_Farrukh.pdf</span>
-            </span>
-          </div>
-
-          <iframe
-            title="Resume preview"
-            src="/resume.pdf"
-            className="w-full h-[400px] border-none bg-white"
-          />
-        </div>
       </div>
-    </AnimatedSection>
+    </section>
   );
 }

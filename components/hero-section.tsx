@@ -1,254 +1,216 @@
 "use client";
 
-import { 
-  Download, Github, Linkedin, Mail, Phone, ChevronRight,
-  Code2, BrainCircuit, Server, Globe2, Eye, Cpu, Terminal, Database, Bot, Sparkles
-} from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { socialLinks, stats } from "@/data/portfolio";
-
-const iconMap = {
-  GitHub: Github,
-  LinkedIn: Linkedin,
-  Email: Mail,
-  Phone: Phone
-};
-
-const innerOrbit = [
-  { name: "Python", Icon: Code2 },
-  { name: "YOLOv8", Icon: BrainCircuit },
-  { name: "FastAPI", Icon: Server },
-  { name: "Next.js", Icon: Globe2 },
-  { name: "OpenCV", Icon: Eye }
-];
-
-const outerOrbit = [
-  { name: "PyTorch", Icon: Cpu },
-  { name: "Docker", Icon: Terminal },
-  { name: "PostgreSQL", Icon: Database },
-  { name: "n8n", Icon: Bot },
-  { name: "LLMs / RAG", Icon: Sparkles }
-];
+import { Trophy, ArrowRight, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { socialLinks } from "@/data/portfolio";
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative min-h-screen overflow-x-hidden px-4 pb-16 pt-36 sm:px-6 lg:px-8 flex items-center">
-      {/* Background blobs */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_12%_15%,rgba(173,255,47,0.04),transparent_40%),radial-gradient(circle_at_88%_15%,rgba(132,204,22,0.03),transparent_35%)]" />
-      
-      <div className="mx-auto w-full max-w-7xl grid gap-x-12 gap-y-8 grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center">
-        
-        {/* Intro Text Block (Item 1 on mobile, Col 1 on desktop) */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="order-1 lg:order-1 text-center lg:text-left flex flex-col items-center lg:items-start"
+    <section
+      id="home"
+      className="relative min-h-[92vh] overflow-hidden flex items-center pt-28 pb-20 px-6 sm:px-8 lg:px-12 hero-gradient"
+    >
+      {/* Fluid Organic Ambient Curved Background Shapes */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <svg
+          className="absolute -right-24 -top-24 w-[750px] h-[750px] opacity-15"
+          viewBox="0 0 600 600"
+          fill="none"
         >
-          {/* Professional Status Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-brand-primary/5 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-brand-primary shadow-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-primary animate-pulse" />
-            <span>AI/ML & Systems Automation Engineer</span>
-          </div>
-
-          {/* Heading */}
-          <h1 className="mt-6 font-sans text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl light:text-slate-900">
-            Muhammad Zain Farrukh
-          </h1>
-          
-          <h2 className="mt-3 font-sans text-2xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary sm:text-3xl pr-2">
-            Designing Intelligent Systems & Automation
-          </h2>
-
-          <p className="mx-auto lg:mx-0 mt-5 max-w-2xl text-base leading-8 text-slate-400 font-sans light:text-slate-600">
-            I specialize in engineering end-to-end AI applications, scaling computer vision (YOLOv8) multi-stream systems, designing local retrieval RAG agents, and developing high-fidelity dashboard control layers.
-          </p>
-        </motion.div>
-
-        {/* Profile Photo Block with Tech Orbits (Item 2 on mobile, Col 2 on desktop) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="order-2 lg:order-2 mx-auto w-full flex items-center justify-center overflow-visible"
+          <path
+            d="M300,50 C450,50 550,150 550,300 C550,450 450,550 300,550 C150,550 50,450 50,300 C50,150 150,50 300,50 Z"
+            fill="white"
+          />
+        </svg>
+        <svg
+          className="absolute -left-32 bottom-0 w-[600px] h-[600px] opacity-10"
+          viewBox="0 0 600 600"
+          fill="none"
         >
-          {/* Responsive Scaling Wrapper */}
-          <div className="relative scale-[0.7] xs:scale-[0.8] sm:scale-90 md:scale-100 w-[420px] h-[420px] flex items-center justify-center select-none overflow-visible">
-            
-            {/* Ambient Back Glow */}
-            <div className="absolute h-64 w-64 rounded-full bg-brand-primary/10 blur-[60px] dark:bg-brand-primary/15 pointer-events-none" />
+          <path
+            d="M300,100 C420,80 520,180 500,320 C480,440 380,520 250,500 C120,480 80,360 100,240 C120,120 180,120 300,100 Z"
+            fill="white"
+          />
+        </svg>
 
-            {/* Outer Orbit Circle Line */}
-            <div className="absolute h-[380px] w-[380px] rounded-full border border-dashed border-slate-800/40 dark:border-slate-800/20 pointer-events-none" />
-            
-            {/* Inner Orbit Circle Line */}
-            <div className="absolute h-[260px] w-[260px] rounded-full border border-dashed border-slate-800/60 dark:border-slate-800/30 pointer-events-none" />
+        {/* Large watermark text behind */}
+        <div
+          className="absolute left-8 top-1/4 font-display font-black text-[18vw] text-white/5 select-none pointer-events-none leading-none tracking-tighter"
+        >
+          Zain
+        </div>
+      </div>
 
-            {/* Outer Orbit Items Container (Counter-Clockwise Rotation) */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ repeat: Infinity, duration: 55, ease: "linear" }}
-              className="absolute inset-0 w-full h-full pointer-events-none"
-            >
-              {outerOrbit.map((item, idx) => {
-                const angle = (idx / outerOrbit.length) * 2 * Math.PI;
-                const r = 190; // Outer radius
-                const x = r * Math.cos(angle);
-                const y = r * Math.sin(angle);
-                return (
-                  <div
-                    key={item.name}
-                    style={{
-                      transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-                    }}
-                    className="absolute top-1/2 left-1/2"
-                  >
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ repeat: Infinity, duration: 55, ease: "linear" }}
-                      className="flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-950/90 px-3 py-1.5 text-[10px] font-bold text-slate-350 shadow-lg backdrop-blur-md hover:border-brand-primary/45 hover:text-white pointer-events-auto transition-colors duration-200"
-                    >
-                      <item.Icon className="h-3 w-3 text-brand-primary" />
-                      <span>{item.name}</span>
-                    </motion.div>
-                  </div>
-                );
-              })}
-            </motion.div>
+      <div className="relative mx-auto w-full max-w-7xl z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-            {/* Inner Orbit Items Container (Clockwise Rotation) */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
-              className="absolute inset-0 w-full h-full pointer-events-none"
-            >
-              {innerOrbit.map((item, idx) => {
-                const angle = (idx / innerOrbit.length) * 2 * Math.PI;
-                const r = 130; // Inner radius
-                const x = r * Math.cos(angle);
-                const y = r * Math.sin(angle);
-                return (
-                  <div
-                    key={item.name}
-                    style={{
-                      transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-                    }}
-                    className="absolute top-1/2 left-1/2"
-                  >
-                    <motion.div
-                      animate={{ rotate: -360 }}
-                      transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
-                      className="flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-950/90 px-3 py-1.5 text-[10px] font-bold text-slate-350 shadow-lg backdrop-blur-md hover:border-brand-primary/45 hover:text-white pointer-events-auto transition-colors duration-200"
-                    >
-                      <item.Icon className="h-3 w-3 text-brand-primary" />
-                      <span>{item.name}</span>
-                    </motion.div>
-                  </div>
-                );
-              })}
-            </motion.div>
+          {/* ── Left Column: Intro Content ──────────────────────────────── */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 flex flex-col items-start text-left text-white"
+          >
+            {/* Greeting */}
+            <span className="text-xl sm:text-2xl font-medium tracking-wide text-white/90 mb-2">
+              Hello I&apos;m
+            </span>
 
-            {/* Central Avatar Frame */}
-            <div className="relative h-48 w-48 sm:h-56 sm:w-56 rounded-full border border-slate-800/80 bg-slate-900/40 dark:bg-slate-900/20 shadow-2xl flex items-center justify-center overflow-visible">
-              {/* Inner Circle Ambient Glow */}
-              <div className="absolute inset-2 rounded-full bg-[radial-gradient(circle_at_center,rgba(173,255,47,0.14),transparent_65%)] pointer-events-none" />
-              
-              {/* Profile Image (peeking out with a smooth bottom fade) */}
-              <div 
-                className="relative h-[135%] w-[135%] -bottom-[5%] overflow-visible"
+            {/* Name */}
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none mb-4 text-white">
+              Muhammad Zain
+            </h1>
+
+            {/* Title */}
+            <h2 className="text-2xl sm:text-3xl font-bold text-white/95 mb-6">
+              AI/ML &amp; Systems Automation Engineer
+            </h2>
+
+            {/* Bio */}
+            <p className="text-base sm:text-lg leading-relaxed text-white/80 max-w-xl mb-10">
+              Designing intelligent systems, scaling YOLOv8 computer vision multi-stream pipelines (50 RTSP at 40 FPS), local RAG architectures, and robust automation microservices.
+            </p>
+
+            {/* Action Buttons (matching reference image) */}
+            <div className="flex flex-wrap items-center gap-6 mb-10">
+              <Link
+                href="#projects"
+                className="inline-flex items-center justify-center gap-3 rounded-full px-9 py-4 font-bold text-base text-white transition-all duration-200 hover:scale-105"
                 style={{
-                  WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 98%)",
-                  maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 98%)"
+                  background: "#0f172a",
+                  boxShadow: "0 10px 30px rgba(15, 23, 42, 0.4)"
                 }}
               >
-                <Image
-                  src="/profile.png"
-                  alt="Muhammad Zain Farrukh"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 250px, 50vw"
-                  className="object-contain object-bottom transition-transform duration-300 hover:scale-105"
-                />
-              </div>
+                View Projects
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                href="#about"
+                className="text-base font-bold text-white hover:text-white/80 transition-colors duration-200 underline-offset-8 hover:underline"
+              >
+                About Me
+              </Link>
             </div>
 
-          </div>
-        </motion.div>
+            {/* Social Links */}
+            <div className="flex items-center gap-3">
+              {socialLinks.map((link) => {
+                const Icon =
+                  link.label === "GitHub" ? Github :
+                  link.label === "LinkedIn" ? Linkedin :
+                  link.label === "Phone" ? Phone : Mail;
 
-        {/* Buttons & Socials Block (Item 3 on mobile, Col 1 on desktop) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-          className="order-3 lg:order-3 flex flex-col items-center lg:items-start w-full"
-        >
-          {/* Buttons */}
-          <div className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start w-full sm:w-auto">
-            <Link
-              href="#projects"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-primary px-6 py-3 font-sans text-sm font-bold text-slate-950 shadow-lg shadow-brand-primary/25 hover:bg-brand-primary/90 hover:-translate-y-0.5 transition-all duration-200"
-            >
-              <span>View Portfolio</span>
-              <ChevronRight className="h-4 w-4" />
-            </Link>
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-10 h-10 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#4f6cf7] flex items-center justify-center transition-all duration-200"
+                    title={link.label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
+            </div>
+          </motion.div>
 
-            <a
-              href="/resume.pdf"
-              download
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900/40 px-6 py-3 font-sans text-sm font-bold text-slate-200 hover:border-slate-600 hover:text-white hover:-translate-y-0.5 transition-all duration-200 light:border-slate-300 light:bg-slate-50 light:text-slate-700 light:hover:border-slate-400 light:hover:text-slate-900"
-            >
-              <Download className="h-4 w-4 text-brand-primary" />
-              <span>Download CV</span>
-            </a>
-          </div>
-
-          {/* Social Links */}
-          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            {socialLinks.map((link) => {
-              const Icon = iconMap[link.label as keyof typeof iconMap] ?? Mail;
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith("mailto:") || link.href.startsWith("tel:") ? undefined : "_blank"}
-                  rel={link.href.startsWith("mailto:") || link.href.startsWith("tel:") ? undefined : "noreferrer"}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/35 px-4 py-2 font-sans text-xs font-semibold text-slate-400 transition hover:border-brand-primary hover:text-brand-primary hover:-translate-y-0.5 light:border-slate-200 light:bg-white/50 light:text-slate-500 light:hover:border-brand-primary light:hover:text-brand-primary"
-                >
-                  <Icon className="h-4 w-4 text-brand-primary" />
-                  {link.label}
-                </a>
-              );
-            })}
-          </div>
-        </motion.div>
-
-        {/* Stats Block (Item 4 on mobile, Col 2 on desktop) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="order-4 lg:order-4 mx-auto w-full max-w-sm"
-        >
-          {/* Elegant Stats Badges */}
-          <div className="grid grid-cols-3 gap-4">
-            {stats.map((stat) => (
-              <div 
-                key={stat.label} 
-                className="relative flex flex-col justify-center rounded-2xl border border-slate-200/5 bg-slate-900/40 p-4 text-center shadow-card backdrop-blur-md dark:border-slate-800/50 light:border-slate-200 light:bg-white/50 hover:border-brand-primary/10 transition-colors duration-300"
+          {/* ── Right Column: Photo with Floating Stat Badges ────────────── */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end relative py-6"
+          >
+            <div className="relative w-[280px] sm:w-[320px] aspect-square">
+              {/* Photo Frame Container (Square with rounded corners) */}
+              <div
+                className="relative w-full h-full rounded-[2rem] overflow-hidden shadow-2xl bg-white/20 backdrop-blur-sm p-2.5"
+                style={{
+                  border: "2px solid rgba(255, 255, 255, 0.4)",
+                  boxShadow: "0 20px 50px rgba(0, 0, 0, 0.25)"
+                }}
               >
-                <div className="font-sans text-lg sm:text-xl font-extrabold text-white light:text-slate-900">
-                  {stat.value}
-                </div>
-                <div className="mt-1 font-sans text-[8px] sm:text-[9px] uppercase tracking-wider text-slate-500 font-bold">
-                  {stat.label}
+                <div className="relative w-full h-full rounded-[1.6rem] overflow-hidden bg-slate-100">
+                  <Image
+                    src="/profile.png"
+                    alt="Muhammad Zain Farrukh"
+                    fill
+                    priority
+                    className="object-cover object-top"
+                    sizes="(max-width: 768px) 280px, 320px"
+                  />
                 </div>
               </div>
-            ))}
-          </div>
-        </motion.div>
 
+              {/* ── Floating Badge 1: Top Right Trophy ────────────────────── */}
+              <motion.div
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-3 -right-3 bg-white rounded-2xl p-3 shadow-xl flex items-center justify-center z-20"
+                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)" }}
+              >
+                <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500">
+                  <Trophy className="w-5 h-5 fill-amber-400 text-amber-500" />
+                </div>
+              </motion.div>
+
+              {/* ── Floating Badge 2: Mid Left Years Experience ──────────── */}
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute top-1/3 -left-6 sm:-left-8 bg-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 z-20"
+                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)" }}
+              >
+                <span className="font-display font-black text-2xl text-[#0284c7]">
+                  1+
+                </span>
+                <div className="flex flex-col text-left">
+                  <span className="text-[10px] font-extrabold text-slate-800 uppercase tracking-tight leading-none">Years of</span>
+                  <span className="text-[10px] font-bold text-slate-500 leading-tight">Experience</span>
+                </div>
+              </motion.div>
+
+              {/* ── Floating Badge 3: Bottom Right RTSP Projects ─────────── */}
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                className="absolute -bottom-4 -right-4 bg-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 z-20"
+                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)" }}
+              >
+                <span className="font-display font-black text-2xl text-[#ff4d30]">
+                  50+
+                </span>
+                <div className="flex flex-col text-left">
+                  <span className="text-[10px] font-extrabold text-slate-800 uppercase tracking-tight leading-none">RTSP Feeds</span>
+                  <span className="text-[10px] font-bold text-slate-500 leading-tight">40 FPS Model</span>
+                </div>
+              </motion.div>
+
+              {/* Circular Rotating Text Decal */}
+              <div className="absolute -bottom-8 -left-8 hidden sm:flex items-center justify-center w-24 h-24 pointer-events-none opacity-80 z-10">
+                <svg className="w-full h-full animate-spin-slow" viewBox="0 0 100 100">
+                  <path
+                    id="textCircle"
+                    d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                    fill="none"
+                  />
+                  <text className="text-[8px] font-bold fill-white tracking-[0.18em] uppercase">
+                    <textPath href="#textCircle">
+                      • AI Systems Engineer • Zain •
+                    </textPath>
+                  </text>
+                </svg>
+              </div>
+
+            </div>
+          </motion.div>
+
+        </div>
       </div>
     </section>
   );

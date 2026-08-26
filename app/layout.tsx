@@ -1,48 +1,52 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
+import { CustomCursor } from "@/components/ui/CustomCursor";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://muhammad-zain-farrukh.vercel.app"),
-  title: {
-    default: "Muhammad Zain Farrukh | AI/ML Engineer",
-    template: "%s | Muhammad Zain Farrukh"
-  },
+  metadataBase: new URL("https://mzain-protfolio.vercel.app"),
+  title: "Muhammad Zain Farrukh | AI/ML & Systems Automation Engineer",
   description:
-    "Portfolio of Muhammad Zain Farrukh, an AI/ML Engineer and Full-Stack Developer building computer vision, automation, RAG, and backend systems.",
+    "AI/ML & Systems Automation Engineer specializing in production computer vision, multi-stream YOLO systems, LLM/RAG applications, automation, Python backends, and full-stack engineering.",
   keywords: [
     "Muhammad Zain Farrukh",
     "AI/ML Engineer",
-    "Full-Stack Developer",
+    "Systems Automation Engineer",
     "Computer Vision",
     "YOLOv8",
+    "YOLOv5",
     "FastAPI",
     "Next.js",
-    "Lahore"
+    "RAG",
+    "LLM",
+    "RTSP",
+    "PPE Detection",
+    "Lahore",
+    "Pakistan"
   ],
   authors: [{ name: "Muhammad Zain Farrukh" }],
   creator: "Muhammad Zain Farrukh",
   openGraph: {
     type: "website",
-    url: "https://muhammad-zain-farrukh.vercel.app",
-    title: "Muhammad Zain Farrukh | AI/ML Engineer",
+    url: "https://mzain-protfolio.vercel.app",
+    title: "Muhammad Zain Farrukh | AI/ML & Systems Automation Engineer",
     description:
-      "AI/ML engineer and full-stack developer building intelligent systems, automation tools, and production dashboards.",
+      "AI/ML & Systems Automation Engineer specializing in production computer vision, multi-stream YOLO systems, LLM/RAG applications, and automation pipelines.",
     siteName: "Muhammad Zain Farrukh Portfolio",
     images: [
       {
         url: "/profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Muhammad Zain Farrukh - AI/ML Engineer"
+        alt: "Muhammad Zain Farrukh — AI/ML & Systems Automation Engineer"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Zain Farrukh | AI/ML Engineer",
+    title: "Muhammad Zain Farrukh | AI/ML & Systems Automation Engineer",
     description:
-      "Building intelligent systems - from computer vision pipelines to full-stack automation tools.",
+      "Building intelligent production systems — from 50-stream RTSP computer vision to LLM/RAG agents and automation pipelines.",
     images: ["/profile.jpg"]
   },
   icons: {
@@ -56,9 +60,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ScrollProgress />
+        <CustomCursor />
+        {children}
       </body>
     </html>
   );
