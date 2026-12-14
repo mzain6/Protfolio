@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Trophy, ArrowRight, Github, Linkedin, Mail, Phone } from "lucide-react";
@@ -70,7 +71,7 @@ export function HeroSection() {
 
             {/* Bio */}
             <p className="text-base sm:text-lg leading-relaxed text-white/80 max-w-xl mb-10">
-              Designing intelligent systems, scaling YOLOv8 computer vision multi-stream pipelines (50 RTSP at 40 FPS), local RAG architectures, and robust automation microservices.
+              AI/ML and Full Stack Engineer with nearly four years of experience shipping production systems: YOLOv8 multi-stream vision (50 RTSP at 40 FPS), LLM automation, and full-stack platforms like MUVEH and Crypto Sentry.
             </p>
 
             {/* Action Buttons (matching reference image) */}
@@ -148,39 +149,33 @@ export function HeroSection() {
               </div>
 
               {/* ── Floating Badge 1: Top Right Trophy ────────────────────── */}
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-3 -right-3 bg-white rounded-2xl p-3 shadow-xl flex items-center justify-center z-20"
-                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)" }}
+              <div
+                className="badge-float absolute -top-3 -right-3 bg-white rounded-2xl p-3 shadow-xl flex items-center justify-center z-20"
+                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)", "--float-y": "-5px", "--float-duration": "4s", "--float-delay": "0s" } as CSSProperties}
               >
                 <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500">
                   <Trophy className="w-5 h-5 fill-amber-400 text-amber-500" />
                 </div>
-              </motion.div>
+              </div>
 
               {/* ── Floating Badge 2: Mid Left Years Experience ──────────── */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute top-1/3 -left-6 sm:-left-8 bg-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 z-20"
-                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)" }}
+              <div
+                className="badge-float absolute top-1/3 -left-6 sm:-left-8 bg-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 z-20"
+                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)", "--float-y": "6px", "--float-duration": "4.5s", "--float-delay": "1s" } as CSSProperties}
               >
                 <span className="font-display font-black text-2xl text-[#0284c7]">
-                  1+
+                  3+
                 </span>
                 <div className="flex flex-col text-left">
                   <span className="text-[10px] font-extrabold text-slate-800 uppercase tracking-tight leading-none">Years of</span>
                   <span className="text-[10px] font-bold text-slate-500 leading-tight">Experience</span>
                 </div>
-              </motion.div>
+              </div>
 
               {/* ── Floating Badge 3: Bottom Right RTSP Projects ─────────── */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute -bottom-4 -right-4 bg-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 z-20"
-                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)" }}
+              <div
+                className="badge-float absolute -bottom-4 -right-4 bg-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 z-20"
+                style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)", "--float-y": "-6px", "--float-duration": "5s", "--float-delay": "0.5s" } as CSSProperties}
               >
                 <span className="font-display font-black text-2xl text-[#ff4d30]">
                   50+
@@ -189,7 +184,7 @@ export function HeroSection() {
                   <span className="text-[10px] font-extrabold text-slate-800 uppercase tracking-tight leading-none">RTSP Feeds</span>
                   <span className="text-[10px] font-bold text-slate-500 leading-tight">40 FPS Model</span>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Circular Rotating Text Decal */}
               <div className="absolute -bottom-8 -left-8 hidden sm:flex items-center justify-center w-24 h-24 pointer-events-none opacity-80 z-10">

@@ -1,9 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Download, Eye, FileText } from "lucide-react";
 
 export function ResumeSection() {
+  // Load the PDF preview only when the section is near the viewport. An eagerly
+  // loaded PDF iframe grabs focus once ready, which makes the browser scroll
+  // straight to this section on page load/reload.
+  const previewRef = useRef<HTMLDivElement>(null);
+  const showPreview = useInView(previewRef, { once: true, margin: "200px 0px" });
+
   return (
     <section id="resume" className="relative scroll-mt-20 px-6 py-28 sm:px-8 lg:px-12 bg-white">
       <div className="mx-auto max-w-7xl">
@@ -43,8 +50,8 @@ export function ResumeSection() {
             </div>
 
             <p className="text-slate-600 text-sm leading-relaxed mb-8">
-              AI/ML Engineer &amp; Full-Stack Developer specialized in YOLOv8 multi-stream computer
-              vision scaling, automated scraper networks, RAG search pipelines, and backend microservices.
+              AI/ML &amp; Full Stack Engineer with nearly four years of experience in YOLOv8 multi-stream computer
+              vision, LLM and n8n automation, SAP CPI integrations, and full-stack web platforms.
             </p>
 
             <div className="flex flex-col gap-3">
@@ -74,7 +81,7 @@ export function ResumeSection() {
           </div>
 
           {/* Right Preview */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
+          <div ref={previewRef} className="lg:col-span-7 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
             <div className="h-10 bg-slate-100 px-4 flex items-center justify-between border-b border-slate-200">
               <div className="flex gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-red-400" />
@@ -84,12 +91,16 @@ export function ResumeSection() {
               <span className="text-xs font-bold text-slate-500">CV_Zain_Farrukh.pdf</span>
               <div className="w-12" />
             </div>
-            <iframe
-              title="Resume preview"
-              src="/resume.pdf"
-              className="w-full bg-white"
-              style={{ height: "460px", border: "none" }}
-            />
+            {showPreview ? (
+              <iframe
+                title="Resume preview"
+                src="/resume.pdf"
+                className="w-full bg-white"
+                style={{ height: "460px", border: "none" }}
+              />
+            ) : (
+              <div className="w-full bg-white" style={{ height: "460px" }} />
+            )}
           </div>
 
         </div>

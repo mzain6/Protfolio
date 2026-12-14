@@ -99,9 +99,7 @@ export const skillGroups = [
       "LLM Integration",
       "Webhooks",
       "JSON Pipelines",
-      "RAG",
-      "Android Accessibility Service",
-      "ADB"
+      "RAG"
     ]
   },
   {
@@ -123,9 +121,7 @@ export const skillGroups = [
       "C++",
       "Dart",
       "Java",
-      "C",
-      "TypeScript",
-      "JavaScript"
+      "C"
     ]
   },
   {
@@ -143,6 +139,15 @@ export const skillGroups = [
 ];
 
 export const projects = [
+  {
+    title: "MUVEH Chauffeur Booking & Dispatch",
+    description:
+      "Built an end-to-end luxury chauffeur booking and dispatch platform with a multi-step booking flow and separate admin, driver, and customer portals, each with its own session system. Developed live flight validation, Google Places autocomplete, Stripe payments, itemised invoicing, and driver payout tracking. Engineered a Next.js and Postgres backend with Drizzle ORM, forward-only booking status state machines, rate limiting, JWT-protected portals, and transactional email via Resend, deployed on Vercel.",
+    tech: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Drizzle ORM", "PostgreSQL (Neon)", "Stripe", "Resend", "Vercel"],
+    codeHref: "#",
+    liveHref: "https://muveh.com",
+    icon: Globe2
+  },
   {
     title: "Crypto Sentry",
     description:
@@ -228,15 +233,26 @@ export const projects = [
 
 export const experience = [
   {
-    role: "Automation Engineer Intern",
-    company: "Bitbash",
-    duration: "Apr 2026 - Jun 2026",
+    role: "ABAP Developer",
+    company: "Business Line",
+    duration: "Aug 2026 - Oct 2026",
     location: "Lahore, Pakistan",
     bullets: [
-      "Developed an asynchronous Python Discord bot monitoring Upwork's internal GraphQL API for keyword-specific jobs in real time, using asyncio, curl_cffi, and SeleniumBase to bypass Cloudflare anti-bot protections.",
-      "Built Crypto Sentry, a full-stack cryptocurrency monitoring platform (Next.js, PostgreSQL, Prisma, Auth.js) with live CoinGecko ingestion, watchlist management, flash-movement alerts, and a dark terminal-style dashboard.",
-      "Developed Spotify Automation Bot – end-to-end Android automation via Java Accessibility Service, FastAPI WebSocket backend, and React dashboard for remote multi-device Spotify control.",
-      "Implemented SQLite-based persistence and dynamically routed formatted job alerts to dedicated Discord channels."
+      "Worked on real-time SAP ABAP projects, including an Employee Count Handler.",
+      "Diagnosed and fixed client-reported SAP CPI (Cloud Platform Integration) issues.",
+      "Handled ongoing maintenance and support of CPI integrations."
+    ]
+  },
+  {
+    role: "Automation Engineer",
+    company: "Bitbash",
+    duration: "Apr 2025 - Jun 2026",
+    location: "Lahore, Pakistan",
+    bullets: [
+      "Developed an asynchronous Python Discord bot that monitors Upwork's GraphQL API for keyword-specific jobs in real time, using asyncio, curl_cffi, and SeleniumBase to bypass Cloudflare protections.",
+      "Built Crypto Sentry, a full-stack crypto monitoring platform (Next.js, PostgreSQL, Prisma, Auth.js) with live CoinGecko data, watchlists, and flash-movement alerts.",
+      "Developed a Spotify Automation Bot for remote multi-device Android control, using a Java Accessibility Service, a FastAPI WebSocket backend, and a React dashboard.",
+      "Implemented SQLite persistence and routed formatted job alerts to dedicated Discord channels."
     ]
   },
   {
@@ -245,19 +261,21 @@ export const experience = [
     duration: "Jan 2026 - Mar 2026",
     location: "Remote | github.com/mzain6/PPE-Detection",
     bullets: [
-      "Engineered a production-grade PPE detection system using YOLOv8, handling 50 concurrent RTSP streams at 40 FPS on GPU infrastructure – deployed at active construction sites in Dammam, KSA and Bahrain.",
-      "Trained custom YOLOv5/YOLOv8 models on annotated safety datasets using transfer learning; benchmarked variants for speed-accuracy trade-offs and optimised GPU inference for real-time multi-stream processing."
+      "Engineered a production-grade YOLOv8 PPE detection system handling 50 concurrent RTSP streams at 40 FPS on GPU infrastructure, deployed at construction sites in Dammam (KSA) and Bahrain.",
+      "Trained custom YOLOv5/YOLOv8 models with transfer learning, benchmarked speed-accuracy trade-offs, and optimised GPU inference for real-time multi-stream processing."
     ]
   },
   {
-    role: "React Developer",
+    role: "Full Stack Developer",
     company: "DevSaga",
-    duration: "Sep 2023 - Mar 2024",
+    duration: "Sep 2022 - Mar 2025",
     location: "Lahore, Pakistan",
     bullets: [
-      "Built reusable UI component libraries in React.js (ES6+) integrated with REST APIs, reducing frontend development time.",
-      "Optimised component lifecycle and state management, improving rendering performance and reducing UI latency.",
-      "Participated in full agile sprint cycles – planning, development, code review, and deployment – using Git."
+      "Developed full-stack web applications with responsive React.js (ES6+) frontends and the REST APIs and database layers behind them.",
+      "Designed and integrated RESTful APIs connecting frontend components to backend services.",
+      "Built reusable UI component libraries, reducing frontend development time.",
+      "Optimised state management and component lifecycle, improving rendering performance and UI latency.",
+      "Worked in agile sprints covering planning, development, code review, testing, and deployment using Git."
     ]
   }
 ];
@@ -289,5 +307,5 @@ export const certifications = [
 export const stats = [
   { label: "RTSP CAMERAS DEPLOYED", value: "50" },
   { label: "STREAM SPEED / THROUGHPUT", value: "40 FPS" },
-  { label: "SYSTEM EXPERIENCE CYCLE", value: "~1 Year" }
+  { label: "SYSTEM EXPERIENCE CYCLE", value: "~4 Years" }
 ];

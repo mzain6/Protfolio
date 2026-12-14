@@ -74,3 +74,20 @@ body {
 .section-main {
   background: #f4f7fc;
 }
+
+/* Hero floating badges: CSS (compositor-driven) float so it stays smooth
+   even when the main thread is busy with the 3D scene / custom cursor. */
+@keyframes badge-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, var(--float-y, -6px), 0); }
+}
+
+.badge-float {
+  animation: badge-float var(--float-duration, 4s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-float { animation: none; }
+}

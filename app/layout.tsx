@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mzain-protfolio.vercel.app"),
   title: "Muhammad Zain Farrukh | AI/ML & Systems Automation Engineer",
   description:
-    "AI/ML & Systems Automation Engineer specializing in production computer vision, multi-stream YOLO systems, LLM/RAG applications, automation, Python backends, and full-stack engineering.",
+    "AI/ML & Systems Automation Engineer with nearly four years of experience in production computer vision, multi-stream YOLO systems, LLM automation, Python backends, and full-stack engineering.",
   keywords: [
     "Muhammad Zain Farrukh",
     "AI/ML Engineer",
@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     "LLM",
     "RTSP",
     "PPE Detection",
+    "Full Stack Developer",
+    "SAP ABAP",
     "Lahore",
     "Pakistan"
   ],

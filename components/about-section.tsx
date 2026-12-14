@@ -14,23 +14,23 @@ const aboutItems = [
   {
     icon: BriefcaseBusiness,
     number: "02",
-    title: "Bitbash Internship",
-    tag: "INTERNSHIP",
-    text: "Completed an Automation Engineering internship at Bitbash, where I developed advanced scraping loops, robust search RAG pipelines, and full-stack monitoring systems."
+    title: "Recent Roles",
+    tag: "WORK",
+    text: "ABAP Developer at Business Line, working on SAP ABAP projects and SAP CPI integration support. Previously an Automation Engineer at Bitbash, building Upwork monitoring bots, Android automation, and the Crypto Sentry platform."
   },
   {
     icon: Sparkles,
     number: "03",
     title: "Professional Experience",
     tag: "EXPERIENCE",
-    text: "~1 year of professional AI/ML engineering experience across computer vision, automated session tools, and backend orchestration."
+    text: "Nearly four years of experience delivering production systems in computer vision, LLM automation, and full-stack web development, from YOLOv8 multi-stream detection to the MUVEH dispatch platform."
   },
   {
     icon: MapPin,
     number: "04",
     title: "Freelance & Location",
     tag: "FREELANCE",
-    text: "Active freelancer offering AI/ML modeling and Python backend services. Based in Lahore, Pakistan."
+    text: "Freelance AI/ML engineer: delivered a YOLOv8 PPE detection system for construction sites in KSA and Bahrain. Based in Lahore, Pakistan."
   }
 ];
 
